@@ -34,10 +34,12 @@ char s[maxn][maxn];
 
 void sol(){
     cin >> n;
-    dp[1][1] = 1;
     foru(i, 1, n){
         foru(j, 1, n){
             cin >> s[i][j];
+            if (i == 1 && j == 1){
+                dp[i][j] = (s[1][1] == '*' ? 0 : 1);
+            }
             if (s[i][j] != '*'){
                 if (i - 1 > 0) dp[i][j] = (dp[i][j] + dp[i - 1][j]) % MOD;
                 if (j - 1 > 0) dp[i][j] = (dp[i][j] + dp[i][j - 1]) % MOD; 
